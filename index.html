@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StatDat · League stats, handled</title>
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600;700&family=Saira+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#071427;--surface:#0e2240;--line:#1f3a5f;--ink:#ffffff;--muted:#a9b8cc;--buzz:#e3262f;--buzz-t:#ff5a62;--court:#c9d3df;--win:#2ecc71}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Saira,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Condensed","Arial Narrow",sans-serif;font-weight:900;line-height:1;margin:0}
+a{color:inherit}
+.w{max-width:1180px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:4px;font-weight:700;text-decoration:none;border:1px solid var(--line)}
+.btn.go{background:var(--buzz);color:#fff;border-color:var(--buzz)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--buzz);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(7,20,39,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:20px;min-height:68px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font:900 28px/1 "Saira Condensed",sans-serif}
+.logo .wm{height:34px;width:auto}
+nav .links{display:flex;gap:22px;margin-left:auto;font-weight:600;color:var(--muted)}
+nav .links a{text-decoration:none}nav .links a:hover{color:var(--ink)}
+nav .btn{min-height:42px;padding:0 16px}
+@media(max-width:760px){nav .links{display:none}nav .btn{margin-left:auto}}
+</style>
+<nav><div class="w">
+  <a class="logo" href="#top" aria-label="StatDat home"><svg class="wm" role="img" aria-label="StatDat" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 285 80"><path d="M14 8H157L145 72H2Z" fill="#13325c"/><path d="M161 8H285L273 72H149Z" fill="#e3262f"/><path d="M32.088 59.362V51.474000000000004Q37.482 51.879999999999995 40.034 51.879999999999995Q41.832 51.879999999999995 42.644000000000005 51.763999999999996Q43.456 51.647999999999996 43.804 51.242Q44.152 50.894 44.268 50.256Q44.384 49.618 44.384 48.458Q44.384 46.718 44.152 45.993Q43.92 45.268 43.224000000000004 44.92Q42.528 44.572 40.730000000000004 44.282L35.8 43.354Q33.364 42.89 32.349 40.019Q31.334 37.147999999999996 31.334 31.927999999999997Q31.334 26.823999999999998 32.871 24.127Q34.408 21.43 37.047 20.531Q39.686 19.631999999999998 43.688 19.631999999999998Q46.704 19.631999999999998 49.256 19.979999999999997Q51.808 20.327999999999996 53.258 20.675999999999995V28.622Q49.778000000000006 28.215999999999998 46.124 28.215999999999998Q44.442 28.215999999999998 43.659000000000006 28.302999999999997Q42.876000000000005 28.389999999999997 42.47 28.738Q42.064 29.086 41.919 29.723999999999997Q41.774 30.362 41.774 31.58Q41.774 32.971999999999994 41.919 33.61Q42.064 34.248 42.528000000000006 34.538Q42.992000000000004 34.828 44.094 35.06L48.328 35.872Q50.3 36.278 51.663 37.147999999999996Q53.025999999999996 38.018 53.896 40.221999999999994Q54.824 42.774 54.824 47.066Q54.824 52.924 53.345 55.824Q51.866 58.724 49.43 59.593999999999994Q46.994 60.464 43.05 60.464Q40.382 60.464 37.308 60.144999999999996Q34.234 59.826 32.088 59.362ZM64.35000000000001 60.0V28.97H57.448V20.095999999999997H81.75V28.97H74.848V60.0ZM102.58600000000001 60.0 101.65800000000002 53.214H94.408L93.48 60.0H83.21400000000001L90.522 20.095999999999997H105.77600000000001L113.084 60.0ZM98.236 29.317999999999998H97.83000000000001L95.68400000000001 44.92H100.382ZM121.45000000000002 60.0V28.97H114.54800000000002V20.095999999999997H138.85000000000002V28.97H131.948V60.0Z" fill="#fff"/><path d="M175.576 20.095999999999997H187.176Q193.73 20.095999999999997 196.485 21.865Q199.24 23.634 199.878 27.375Q200.516 31.116 200.516 40.048Q200.516 48.98 199.878 52.721000000000004Q199.24 56.462 196.485 58.231Q193.73 60.0 187.176 60.0H175.576ZM187.234 51.416Q188.8 51.416 189.322 50.864999999999995Q189.844 50.314 189.95999999999998 48.313Q190.076 46.312 190.076 40.048Q190.076 33.784 189.95999999999998 31.753999999999998Q189.844 29.724 189.322 29.201999999999998Q188.8 28.68 187.234 28.68H185.958V51.416ZM222.686 60.0 221.758 53.214H214.508L213.58 60.0H203.314L210.622 20.095999999999997H225.876L233.184 60.0ZM218.336 29.317999999999998H217.93L215.784 44.92H220.482ZM241.54999999999998 60.0V28.97H234.648V20.095999999999997H258.95V28.97H252.048V60.0Z" fill="#fff"/><rect x="2" y="76" width="271" height="3" fill="#fff"/></svg></a>
+  <div class="links"><a href="#how">How it works</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+  <a href="mailto:deschutter2323@gmail.com?subject=StatDat%20free%20season" style="font-weight:600;color:var(--muted);text-decoration:none">Log in</a><a class="btn go" href="mailto:deschutter2323@gmail.com?subject=StatDat%20free%20season">Start free</a>
+</div></nav>
+
+<style>
+.hero{padding:56px 0 64px;background:radial-gradient(90% 120% at 100% 0,rgba(227,38,47,.18),transparent 60%)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.pill{display:inline-block;font-size:14px;font-weight:700;color:var(--court);border:1px solid #3a5a8a;border-radius:99px;padding:4px 12px;margin-bottom:18px}
+.hero h1{font-size:clamp(46px,7.4vw,90px);line-height:.92;text-transform:uppercase}
+.hero h1 em{color:var(--buzz-t);font-style:normal}
+.hero p{color:var(--muted);font-size:19px;max-width:54ch;margin:20px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.phone{justify-self:center;width:min(100%,360px);background:#040c18;border:1px solid var(--line);border-radius:36px;padding:14px;box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 6px #0b1c36}
+.scr{background:var(--bg);border-radius:24px;padding:16px;display:grid;gap:12px}
+.scr .hd{display:flex;align-items:center;gap:8px;font:900 20px/1 "Saira Condensed",sans-serif}
+.scr .hd svg{width:28px;height:27px}
+.scr .hd small{margin-left:auto;font:600 12px Saira;color:var(--muted)}
+.cardm{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px}
+.cardm h4{margin:0 0 6px;font:900 16px "Saira Condensed",sans-serif}
+.gm{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px;padding:7px 0;border-top:1px solid var(--line);font:700 16px "Saira Condensed",sans-serif}
+.gm:first-of-type{border-top:0}.gm .r{text-align:right}.gm .l{color:#8a9bb0}
+.gm b{color:var(--buzz);font-size:20px;text-align:center}
+.st{display:grid;grid-template-columns:18px minmax(0,1fr) 34px 34px;gap:6px;font-size:14px;padding:5px 0;border-top:1px solid var(--line)}
+.st:first-of-type{border-top:0}.st span:nth-child(3){color:var(--win);font-weight:700;text-align:right}.st span:nth-child(4){text-align:right;color:var(--muted)}
+.scan{display:flex;align-items:center;gap:10px;background:rgba(227,38,47,.1);border:1px dashed #3a5a8a;border-radius:14px;padding:10px 12px;font-size:14px}
+.scan i{width:28px;height:28px;border-radius:8px;background:var(--buzz);flex:none;display:grid;place-items:center;font-style:normal;color:#fff;font-weight:800}
+.sample{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+@media(max-width:880px){.hero .w{grid-template-columns:minmax(0,1fr)}.hero{padding-top:36px}}
+</style>
+<header class="hero" id="top"><div class="w">
+  <div>
+    <span class="pill">Built for basketball first · more sports coming</span>
+    <h1>Run your league.<br><em>We'll handle the stats.</em></h1>
+    <p>StatDat is monthly software that runs the stats side of your sports league. Snap a photo of the paper scoresheet and the AI fills in the box score. Standings, leaders, recaps and post graphics update on their own.</p>
+    <div class="cta"><a class="btn go" href="mailto:deschutter2323@gmail.com?subject=StatDat%20free%20season">Start your free season</a><a class="btn" href="#pricing">See pricing</a></div>
+  </div>
+  <div>
+    <div class="phone" aria-label="StatDat app on a phone">
+      <div class="scr">
+        <div class="hd"><svg class="mark" viewBox="0 0 66 64" aria-hidden="true"><path d="M9 8H35L29 56H3Z" fill="#0b1f3a"/><path d="M39 8H63L57 56H33Z" fill="#e3262f"/><path d="M14.44 45.56V40.12Q18.16 40.4 19.92 40.4Q21.16 40.4 21.72 40.32Q22.28 40.24 22.52 39.96Q22.759999999999998 39.72 22.84 39.28Q22.92 38.84 22.92 38.04Q22.92 36.84 22.76 36.34Q22.6 35.84 22.12 35.6Q21.64 35.36 20.4 35.16L17.0 34.519999999999996Q15.32 34.2 14.620000000000001 32.22Q13.92 30.240000000000002 13.92 26.64Q13.92 23.12 14.98 21.259999999999998Q16.04 19.4 17.86 18.78Q19.68 18.16 22.439999999999998 18.16Q24.52 18.16 26.28 18.4Q28.04 18.64 29.04 18.88V24.36Q26.64 24.08 24.12 24.08Q22.96 24.08 22.42 24.14Q21.880000000000003 24.2 21.6 24.44Q21.32 24.68 21.22 25.119999999999997Q21.12 25.56 21.12 26.4Q21.12 27.36 21.22 27.799999999999997Q21.32 28.24 21.64 28.439999999999998Q21.96 28.64 22.72 28.8L25.64 29.36Q27.0 29.64 27.94 30.240000000000002Q28.880000000000003 30.84 29.48 32.36Q30.12 34.12 30.12 37.08Q30.12 41.12 29.1 43.12Q28.08 45.12 26.4 45.72Q24.72 46.32 22.0 46.32Q20.16 46.32 18.04 46.1Q15.92 45.88 14.44 45.56Z" fill="#fff"/><path d="M40.6 18.48H48.6Q53.120000000000005 18.48 55.02 19.7Q56.92 20.919999999999998 57.36 23.5Q57.8 26.08 57.8 32.24Q57.8 38.4 57.36 40.980000000000004Q56.92 43.56 55.02 44.78Q53.120000000000005 46.0 48.6 46.0H40.6ZM48.64 40.08Q49.72 40.08 50.08 39.7Q50.44 39.32 50.519999999999996 37.94Q50.6 36.56 50.6 32.24Q50.6 27.919999999999998 50.519999999999996 26.52Q50.44 25.12 50.08 24.759999999999998Q49.72 24.4 48.64 24.4H47.76V40.08Z" fill="#fff"/></svg>Your League<small>Sun, Dec 13</small></div>
+        <div class="scan"><i>+</i><span><b>Scoresheet read.</b> 22 players found. Check it, then save.</span></div>
+        <div class="cardm"><h4>Final scores</h4>
+          <div class="gm"><span class="l">Fast Break</span><b>49-53</b><span class="r">Southside Kings</span></div>
+          <div class="gm"><span>Night Owls</span><b>61-55</b><span class="r l">Elgin Ballers</span></div>
+          <div class="gm"><span class="l">Legacy</span><b>49-60</b><span class="r">Old School</span></div>
+        </div>
+        <div class="cardm"><h4>Standings</h4>
+          <div class="st"><span>1</span><span>Southside Kings</span><span>2-0</span><span>+14</span></div>
+          <div class="st"><span>2</span><span>Night Owls</span><span>1-1</span><span>+2</span></div>
+          <div class="st"><span>3</span><span>Fast Break</span><span>1-1</span><span>-3</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="sample">Sample teams shown</p>
+  </div>
+</div></header>
+
+<style>
+.sports{border-block:1px solid var(--line);background:#0b1c36}
+.sports .w{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:center;padding-block:20px;font:700 20px "Saira Condensed",sans-serif}
+.sports span{color:var(--muted)}.sports .on{color:var(--ink)}.sports .on::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--buzz);margin-right:8px}
+.sports small{font:600 13px Saira;color:var(--muted)}
+</style>
+<section class="sports" aria-label="Sports"><div class="w">
+  <span class="on">Basketball, live now</span><span>Hockey</span><span>Soccer</span><span>Volleyball</span><span>Flag football</span><small>Coming soon</small>
+</div></section>
+
+<style>
+section.blk{padding:80px 0}
+.eyebrow{display:inline-block;background:var(--buzz);color:#fff;font:700 13px Saira,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px 14px 4px 10px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%);margin:0 0 14px}
+section.blk h2{font-size:clamp(36px,5vw,58px);max-width:20ch;text-transform:uppercase;line-height:.95}
+.lead{color:var(--muted);max-width:60ch;margin:14px 0 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px}
+.step b{display:block;font:900 56px/1 "Saira Condensed",sans-serif;color:var(--buzz);margin-bottom:10px}
+.step h3{font-size:28px;margin-bottom:8px}
+.step p{color:var(--muted);margin:0}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="blk" id="how"><div class="w">
+  <p class="eyebrow">How it works</p>
+  <h2>From paper scoresheet to posted results in minutes</h2>
+  <p class="lead">No more typing stats into spreadsheets after a long game night. Your scorekeepers keep using the paper sheets they already use.</p>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Snap the scoresheet</h3><p>Take a photo after the game. The AI reads the teams, the final score and every player's points, threes and fouls.</p></div>
+    <div class="step"><b>2</b><h3>Check it, then save</h3><p>You see everything the AI read before it counts. Fix anything in a tap, then save the game.</p></div>
+    <div class="step"><b>3</b><h3>Everything updates</h3><p>Standings, scoring leaders and player stats update instantly, and recaps, captions and graphics are ready to post.</p></div>
+  </div>
+</div></section>
+
+<style>
+.feat{background:#0b1c36;border-block:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:40px}
+.f{background:var(--bg);padding:26px}
+.f .ic{width:40px;height:40px;border-radius:10px;background:rgba(227,38,47,.12);display:grid;place-items:center;margin-bottom:14px}
+.f .ic svg{width:22px;height:22px;stroke:var(--buzz);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.f h3{font-size:26px;margin-bottom:6px}
+.f p{color:var(--muted);margin:0;font-size:16px}
+@media(max-width:900px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="blk feat" id="features"><div class="w">
+  <p class="eyebrow">Features</p>
+  <h2>Everything your league's stats need, in one place</h2>
+  <div class="fgrid" id="fgrid"></div>
+</div></section>
+
+<style>
+.why .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.quote{font:900 clamp(30px,4vw,44px)/1.05 "Saira Condensed",sans-serif;border-left:0;margin:0}
+.quote span{color:var(--buzz)}
+.list{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.list li{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px}
+.list li b{display:block}
+.list li span{color:var(--muted);font-size:16px}
+.chk{width:24px;height:24px;border-radius:50%;background:var(--buzz);flex:none;display:grid;place-items:center;margin-top:2px}
+.chk svg{width:14px;height:14px;stroke:#fff;stroke-width:3;fill:none}
+@media(max-width:820px){.why .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="blk why"><div class="w">
+  <div><p class="eyebrow">Built for real leagues</p><p class="quote">Made by someone who works game nights, <span>not an office.</span></p><p class="lead">StatDat is built for league owners, convenors and whoever runs the league's social media: busy people doing most of this on a phone in a gym.</p></div>
+  <ul class="list">
+    <li><span class="chk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><div><b>Hypes players, never shames them</b><span>Recaps, captions and graphics celebrate every player. Nobody gets greyed out or called out for a tough night.</span></div></li>
+    <li><span class="chk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><div><b>You stay in control</b><span>The AI does the typing. Nothing is saved or posted until you check it.</span></div></li>
+    <li><span class="chk"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span><div><b>Your league's look, not ours</b><span>Post graphics use your league's own logo and colours.</span></div></li>
+  </ul>
+</div></section>
+
+<style>
+.price{background:#0b1c36;border-block:1px solid var(--line)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px;align-items:stretch}
+.plan{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:28px;display:flex;flex-direction:column}
+.plan.top{border:2px solid var(--buzz);position:relative}
+.plan.top::before{content:"MOST POPULAR";position:absolute;top:-13px;left:24px;background:var(--buzz);color:#fff;font-weight:700;font-size:12px;letter-spacing:.08em;padding:3px 14px 3px 10px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.plan h3{font-size:32px}
+.plan .who{color:var(--muted);margin:6px 0 18px;font-size:16px}
+.amt{font:800 64px/1 "Saira Condensed",sans-serif}
+.amt small{font:600 16px Saira;color:var(--muted)}
+.plan ul{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:10px;font-size:16px}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--buzz);margin-top:9px;flex:none}
+.plan .btn{margin-top:auto}
+.fine{color:var(--muted);font-size:14px;margin-top:18px}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="blk price" id="pricing"><div class="w">
+  <p class="eyebrow">Pricing</p>
+  <h2>Simple monthly plans, per league</h2>
+  <div class="plans" id="plans"></div>
+  <p class="fine">Your first season is free with every feature. After that, prices are in CAD, per league, per month. Cancel any time.</p>
+</div></section>
+
+<style>
+.faq{display:grid;gap:10px;margin-top:32px;max-width:820px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:0 20px}
+summary{cursor:pointer;list-style:none;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;font-size:18px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--buzz);font-size:26px;font-weight:400}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin:0 0 18px}
+</style>
+<section class="blk" id="faq"><div class="w">
+  <p class="eyebrow">FAQ</p>
+  <h2>Questions leagues ask</h2>
+  <div class="faq" id="faqs"></div>
+</div></section>
+
+<style>
+.final{padding:72px 0;background:radial-gradient(80% 140% at 50% 120%,rgba(227,38,47,.25),transparent 60%)}
+.final .w{text-align:center}
+.final h2{text-transform:uppercase;font-size:clamp(40px,6vw,68px);margin:0 auto 16px;max-width:16ch}
+.final p{color:var(--muted);margin:0 auto 28px;max-width:52ch}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:15px}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+footer .logo{font-size:22px;color:var(--ink)}footer .logo .wm{height:28px}
+</style>
+<section class="final"><div class="w">
+  <h2>See your league's stats run themselves</h2>
+  <p>Create your league in two minutes. Your first season is free.</p>
+  <a class="btn go" href="mailto:deschutter2323@gmail.com?subject=StatDat%20free%20season">Start your free season</a>
+</div></section>
+<footer><div class="w">
+  <a class="logo" href="#top"><svg class="wm" role="img" aria-label="StatDat" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 285 80"><path d="M14 8H157L145 72H2Z" fill="#13325c"/><path d="M161 8H285L273 72H149Z" fill="#e3262f"/><path d="M32.088 59.362V51.474000000000004Q37.482 51.879999999999995 40.034 51.879999999999995Q41.832 51.879999999999995 42.644000000000005 51.763999999999996Q43.456 51.647999999999996 43.804 51.242Q44.152 50.894 44.268 50.256Q44.384 49.618 44.384 48.458Q44.384 46.718 44.152 45.993Q43.92 45.268 43.224000000000004 44.92Q42.528 44.572 40.730000000000004 44.282L35.8 43.354Q33.364 42.89 32.349 40.019Q31.334 37.147999999999996 31.334 31.927999999999997Q31.334 26.823999999999998 32.871 24.127Q34.408 21.43 37.047 20.531Q39.686 19.631999999999998 43.688 19.631999999999998Q46.704 19.631999999999998 49.256 19.979999999999997Q51.808 20.327999999999996 53.258 20.675999999999995V28.622Q49.778000000000006 28.215999999999998 46.124 28.215999999999998Q44.442 28.215999999999998 43.659000000000006 28.302999999999997Q42.876000000000005 28.389999999999997 42.47 28.738Q42.064 29.086 41.919 29.723999999999997Q41.774 30.362 41.774 31.58Q41.774 32.971999999999994 41.919 33.61Q42.064 34.248 42.528000000000006 34.538Q42.992000000000004 34.828 44.094 35.06L48.328 35.872Q50.3 36.278 51.663 37.147999999999996Q53.025999999999996 38.018 53.896 40.221999999999994Q54.824 42.774 54.824 47.066Q54.824 52.924 53.345 55.824Q51.866 58.724 49.43 59.593999999999994Q46.994 60.464 43.05 60.464Q40.382 60.464 37.308 60.144999999999996Q34.234 59.826 32.088 59.362ZM64.35000000000001 60.0V28.97H57.448V20.095999999999997H81.75V28.97H74.848V60.0ZM102.58600000000001 60.0 101.65800000000002 53.214H94.408L93.48 60.0H83.21400000000001L90.522 20.095999999999997H105.77600000000001L113.084 60.0ZM98.236 29.317999999999998H97.83000000000001L95.68400000000001 44.92H100.382ZM121.45000000000002 60.0V28.97H114.54800000000002V20.095999999999997H138.85000000000002V28.97H131.948V60.0Z" fill="#fff"/><path d="M175.576 20.095999999999997H187.176Q193.73 20.095999999999997 196.485 21.865Q199.24 23.634 199.878 27.375Q200.516 31.116 200.516 40.048Q200.516 48.98 199.878 52.721000000000004Q199.24 56.462 196.485 58.231Q193.73 60.0 187.176 60.0H175.576ZM187.234 51.416Q188.8 51.416 189.322 50.864999999999995Q189.844 50.314 189.95999999999998 48.313Q190.076 46.312 190.076 40.048Q190.076 33.784 189.95999999999998 31.753999999999998Q189.844 29.724 189.322 29.201999999999998Q188.8 28.68 187.234 28.68H185.958V51.416ZM222.686 60.0 221.758 53.214H214.508L213.58 60.0H203.314L210.622 20.095999999999997H225.876L233.184 60.0ZM218.336 29.317999999999998H217.93L215.784 44.92H220.482ZM241.54999999999998 60.0V28.97H234.648V20.095999999999997H258.95V28.97H252.048V60.0Z" fill="#fff"/><rect x="2" y="76" width="271" height="3" fill="#fff"/></svg></a>
+  <span>Your league's stats, handled.</span>
+  <span><a href="mailto:deschutter2323@gmail.com?subject=StatDat%20privacy">Privacy</a> · <a href="mailto:deschutter2323@gmail.com?subject=StatDat%20terms">Terms</a> · Founded by Geremey De Schutter · © 2027 StatDat</span>
+</div></footer>
+
+<script>
+{
+const ic={
+ scan:'<path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 9h8M8 12h8M8 15h5"/>',
+ table:'<path d="M4 5h16v14H4zM4 10h16M10 10v9"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+ pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
+ img:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 16l5-5 4 4 3-3 4 4"/><circle cx="15" cy="9" r="1.5"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'};
+const F=[['scan','AI scoresheet scanning','Snap the paper sheet and get a full box score: teams, final score, points, threes and fouls.'],
+['table','Standings that update themselves','Wins, losses, points for and against, differential and streaks for every division, as soon as a game is saved.'],
+['user','Player stats and leaders','Points per game, totals, threes and season highs for every player, across the whole league or by division.'],
+['pen','Recaps and captions','The AI writes game recaps and social captions from the real stats, upbeat and ready to copy.'],
+['img','Post-ready graphics','Final scores, standings and top scorers as 1080×1350 posters for Instagram and Facebook.'],
+['chat','Ask AI anything','"Who should be player of the week?" "Who leads in threes?" Get answers from your league\'s own numbers.']];
+document.getElementById('fgrid').innerHTML=F.map(([i,t,d])=>`<div class="f"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[i]}</svg></div><h3>${t}</h3><p>${d}</p></div>`).join('');
+const P=[['Starter','For small rec leagues','$49',['Up to 8 teams','1 division','AI scoresheet scanning','Standings and player stats'],''],
+['Pro','For growing leagues with several divisions','$99',['Up to 24 teams','Unlimited divisions','Everything in Starter','AI recaps and captions','Post-ready graphics','3 staff accounts'],'top'],
+['Elite','For big leagues and organizations','$199',['Unlimited teams','Everything in Pro','Ask AI','Your league\'s branding on every graphic','Unlimited staff accounts','Priority support'],'']];
+document.getElementById('plans').innerHTML=P.map(([n,w,a,l,c])=>`<div class="plan ${c}"><h3>${n}</h3><p class="who">${w}</p><div class="amt">${a}<small> / month</small></div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${c?'go':''}" href="mailto:deschutter2323@gmail.com?subject=StatDat%20free%20season">Start free</a></div>`).join('');
+const Q=[['Do our scorekeepers need to change anything?','No. They keep filling in the paper scoresheet like they do now. Someone takes a photo after the game, and StatDat does the rest.'],
+['What sports does StatDat support?','Basketball today. Hockey, soccer, volleyball and flag football are coming next.'],
+['What if the AI reads something wrong?','You always see what the AI read before it is saved, and you can fix any name or number in a tap. Nothing goes into your standings until you save it.'],
+['Can we post the graphics to our own accounts?','Yes. Download the posters and post them anywhere: Instagram, Facebook or your league website. Copy the AI-written captions to go with them.'],
+['Can I try it before paying?','Yes. Your first season is free with every feature, no card needed. Pick a plan when it ends.']];
+document.getElementById('faqs').innerHTML=Q.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+}
+</script>
+</body>
+</html>
