@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StatDat · Less admin. More game.</title>
+<!-- This address only forwards to the live site. The home page itself is public/home.html in the statdat repo. -->
+<link rel="canonical" href="https://statdat-app.vercel.app/">
+<link rel="icon" href="/icon.svg">
+<script>
+// Keep links such as #pricing working.
+location.replace('https://statdat-app.vercel.app/' + (/^#[a-z]+$/.test(location.hash) ? location.hash : ''));
+</script>
+<meta http-equiv="refresh" content="0;url=https://statdat-app.vercel.app/">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-content:center;text-align:center;background:#071427;color:#fff;font:18px/1.5 system-ui,sans-serif}
+a{color:#fff}
+</style>
+</head>
+<body>
+<p>StatDat has moved.<br><a href="https://statdat-app.vercel.app/">Go to StatDat</a></p>
+</body>
+</html>
